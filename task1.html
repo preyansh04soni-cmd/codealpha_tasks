@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern Image Gallery</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+    min-height:100vh;
+}
+
+header{
+    text-align:center;
+    padding:30px 20px;
+}
+
+header h1{
+    color:#333;
+    margin-bottom:10px;
+}
+
+header p{
+    color:#666;
+}
+
+.filter-buttons{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:10px;
+    margin:20px 0;
+}
+
+.filter-btn{
+    padding:10px 18px;
+    border:none;
+    background:white;
+    border-radius:25px;
+    cursor:pointer;
+    font-weight:600;
+    box-shadow:0 3px 10px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.filter-btn:hover,
+.filter-btn.active{
+    background:#0077ff;
+    color:white;
+    transform:translateY(-2px);
+}
+
+.gallery{
+    width:90%;
+    max-width:1400px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+    padding-bottom:40px;
+}
+
+.gallery-item{
+    overflow:hidden;
+    border-radius:15px;
+    position:relative;
+    cursor:pointer;
+    background:white;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:0.4s;
+}
+
+.gallery-item:hover{
+    transform:translateY(-8px);
+}
+
+.gallery-item img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    transition:0.5s;
+}
+
+.gallery-item:hover img{
+    transform:scale(1.08);
+}
+
+.overlay{
+    position:absolute;
+    bottom:0;
+    left:0;
+    width:100%;
+    padding:15px;
+    background:linear-gradient(transparent,rgba(0,0,0,0.8));
+    color:white;
+}
+
+.lightbox{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.92);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:1000;
+}
+
+.lightbox.active{
+    display:flex;
+}
+
+.lightbox img{
+    max-width:85%;
+    max-height:80%;
+    border-radius:10px;
+    animation:zoom 0.4s ease;
+}
+
+@keyframes zoom{
+    from{
+        transform:scale(0.8);
+        opacity:0;
+    }
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+.close,
+.prev,
+.next{
+    position:absolute;
+    color:white;
+    font-size:35px;
+    cursor:pointer;
+    user-select:none;
+    transition:0.3s;
+}
+
+.close:hover,
+.prev:hover,
+.next:hover{
+    color:#00bfff;
+}
+
+.close{
+    top:20px;
+    right:35px;
+}
+
+.prev{
+    left:30px;
+    top:50%;
+    transform:translateY(-50%);
+}
+
+.next{
+    right:30px;
+    top:50%;
+    transform:translateY(-50%);
+}
+
+@media(max-width:768px){
+
+    .gallery{
+        width:95%;
+    }
+
+    .gallery-item img{
+        height:220px;
+    }
+
+    .lightbox img{
+        max-width:95%;
+    }
+
+    .prev,
+    .next{
+        font-size:28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>📸 Modern Image Gallery</h1>
+    <p>Responsive Gallery with Filters, Hover Effects & Lightbox</p>
+</header>
+
+<div class="filter-buttons">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="nature">Nature</button>
+    <button class="filter-btn" data-filter="city">City</button>
+    <button class="filter-btn" data-filter="animals">Animals</button>
+</div>
+
+<div class="gallery">
+
+    <div class="gallery-item nature">
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800" alt="">
+        <div class="overlay">Mountain Lake</div>
+    </div>
+
+    <div class="gallery-item city">
+        <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=800" alt="">
+        <div class="overlay">Modern City</div>
+    </div>
+
+    <div class="gallery-item animals">
+        <img src="https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=800" alt="">
+        <div class="overlay">Cute Dog</div>
+    </div>
+
+    <div class="gallery-item nature">
+        <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800" alt="">
+        <div class="overlay">Forest View</div>
+    </div>
+
+    <div class="gallery-item city">
+        <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=800" alt="">
+        <div class="overlay">Night Lights</div>
+    </div>
+
+    <div class="gallery-item animals">
+        <img src="https://images.unsplash.com/photo-1517849845537-4d257902454a?w=800" alt="">
+        <div class="overlay">Golden Retriever</div>
+    </div>
+
+    <div class="gallery-item nature">
+        <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=800" alt="">
+        <div class="overlay">Sunrise Hills</div>
+    </div>
+
+    <div class="gallery-item city">
+        <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=800" alt="">
+        <div class="overlay">Urban Streets</div>
+    </div>
+
+    <div class="gallery-item animals">
+        <img src="https://images.unsplash.com/photo-1516939884455-1445c8652f83?w=800" alt="">
+        <div class="overlay">Wild Fox</div>
+    </div>
+
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox">
+    <span class="close">&times;</span>
+    <span class="prev">&#10094;</span>
+    <img src="" id="lightbox-img">
+    <span class="next">&#10095;</span>
+</div>
+
+<script>
+
+const filterBtns = document.querySelectorAll('.filter-btn');
+const galleryItems = document.querySelectorAll('.gallery-item');
+
+filterBtns.forEach(btn=>{
+    btn.addEventListener('click',()=>{
+
+        filterBtns.forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.dataset.filter;
+
+        galleryItems.forEach(item=>{
+
+            if(filter === 'all' || item.classList.contains(filter)){
+                item.style.display='block';
+            }else{
+                item.style.display='none';
+            }
+        });
+    });
+});
+
+const images = document.querySelectorAll('.gallery-item img');
+const lightbox = document.querySelector('.lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+const closeBtn = document.querySelector('.close');
+const nextBtn = document.querySelector('.next');
+const prevBtn = document.querySelector('.prev');
+
+let currentIndex = 0;
+
+function showImage(index){
+    lightboxImg.src = images[index].src;
+}
+
+images.forEach((img,index)=>{
+    img.addEventListener('click',()=>{
+        currentIndex = index;
+        showImage(currentIndex);
+        lightbox.classList.add('active');
+    });
+});
+
+nextBtn.addEventListener('click',()=>{
+    currentIndex = (currentIndex + 1) % images.length;
+    showImage(currentIndex);
+});
+
+prevBtn.addEventListener('click',()=>{
+    currentIndex = (currentIndex - 1 + images.length) % images.length;
+    showImage(currentIndex);
+});
+
+closeBtn.addEventListener('click',()=>{
+    lightbox.classList.remove('active');
+});
+
+lightbox.addEventListener('click',(e)=>{
+    if(e.target === lightbox){
+        lightbox.classList.remove('active');
+    }
+});
+
+document.addEventListener('keydown',(e)=>{
+
+    if(!lightbox.classList.contains('active')) return;
+
+    if(e.key === 'ArrowRight'){
+        nextBtn.click();
+    }
+
+    if(e.key === 'ArrowLeft'){
+        prevBtn.click();
+    }
+
+    if(e.key === 'Escape'){
+        closeBtn.click();
+    }
+});
+
+</script>
+
+</body>
+</html>
